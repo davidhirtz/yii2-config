@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Fixed a save reporting success when the params file was not written; the settings page warns when it cannot write
+- Fixed a save reporting success when the params file was not written; the settings page warns when it cannot write, with the commands that fix it
 
 ## 3.6.0 (November 21, 2026)
 

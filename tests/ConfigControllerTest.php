@@ -220,12 +220,14 @@ class ConfigControllerTest extends TestCase
             $html = Yii::$app->runAction('admin/config/config/update');
             self::assertIsString($html);
             self::assertStringContainsString("the web server cannot write $file", $html);
+            self::assertStringContainsString("chmod 666 $file", $html);
 
             $html = $this->post([self::FORM_NAME => ['siteName' => 'A new name']]);
 
             self::assertIsString($html);
             self::assertStringContainsString("the web server cannot write $file", $html);
             self::assertSame(1, substr_count($html, 'the web server cannot write'));
+            self::assertStringContainsString("chmod 666 $file", $html);
             self::assertSame('Old name', (require $file)['siteName']);
             self::assertNotSame('A new name', Yii::$app->params['siteName'] ?? null);
             self::assertFalse(Trail::find()->where(['model_class' => TestControllerConfig::class])->exists());
@@ -233,6 +235,23 @@ class ConfigControllerTest extends TestCase
         } finally {
             chmod(dirname($file), 0o755);
             chmod($file, 0o644);
+        }
+    }
+
+    public function testAMissingConfigFileNamesItsDirectory(): void
+    {
+        $directory = dirname(Yii::getAlias($this->configFile));
+        chmod($directory, 0o555);
+
+        try {
+            $this->login();
+
+            $html = Yii::$app->runAction('admin/config/config/update');
+
+            self::assertIsString($html);
+            self::assertStringContainsString("chmod 777 $directory<", $html);
+        } finally {
+            chmod($directory, 0o755);
         }
     }
 

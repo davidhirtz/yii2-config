@@ -7,6 +7,7 @@
 return [
     'AUTH_CONFIG_DESCRIPTION' => 'Manage website settings',
     'CONFIG_FILE_WRITE_ERROR' => 'The settings cannot be saved: the web server cannot write {file} or its directory.',
+    'CONFIG_FILE_WRITE_HINT' => 'To fix it, run one of these commands on the server:',
     'CONFIG_SENSITIVE_HINT' => 'Leave empty to keep the saved value.',
     'CONFIG_SENSITIVE_REMOVED_TEXT' => 'Removed when saved',
     'CONFIG_SENSITIVE_REMOVE_BUTTON' => 'Remove the saved value',

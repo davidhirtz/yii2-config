@@ -7,6 +7,7 @@
 return [
     'AUTH_CONFIG_DESCRIPTION' => 'Gerir as definições do site',
     'CONFIG_FILE_WRITE_ERROR' => 'As configurações não podem ser salvas: o servidor web não consegue gravar {file} nem o seu diretório.',
+    'CONFIG_FILE_WRITE_HINT' => 'Para corrigir, execute um destes comandos no servidor:',
     'CONFIG_SENSITIVE_HINT' => 'Deixe vazio para manter o valor guardado.',
     'CONFIG_SENSITIVE_REMOVED_TEXT' => 'Removido ao guardar',
     'CONFIG_SENSITIVE_REMOVE_BUTTON' => 'Remover o valor guardado',

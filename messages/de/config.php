@@ -7,6 +7,7 @@
 return [
     'AUTH_CONFIG_DESCRIPTION' => 'Website-Einstellungen verwalten',
     'CONFIG_FILE_WRITE_ERROR' => 'Die Einstellungen können nicht gespeichert werden: Der Webserver kann {file} oder das Verzeichnis nicht beschreiben.',
+    'CONFIG_FILE_WRITE_HINT' => 'Zur Behebung einen dieser Befehle auf dem Server ausführen:',
     'CONFIG_SENSITIVE_HINT' => 'Leer lassen, um den gespeicherten Wert zu behalten.',
     'CONFIG_SENSITIVE_REMOVED_TEXT' => 'Wird beim Speichern entfernt',
     'CONFIG_SENSITIVE_REMOVE_BUTTON' => 'Gespeicherten Wert entfernen',
