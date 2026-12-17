@@ -215,7 +215,7 @@ class ConfigControllerTest extends TestCase
         chmod(dirname($file), 0o555);
 
         try {
-            $this->login();
+            $this->assignAdminRole($this->login()->id);
 
             $html = Yii::$app->runAction('admin/config/config/update');
             self::assertIsString($html);
@@ -238,13 +238,31 @@ class ConfigControllerTest extends TestCase
         }
     }
 
-    public function testAMissingConfigFileNamesItsDirectory(): void
+    public function testOnlyAnAdminIsShownTheCommands(): void
     {
         $directory = dirname(Yii::getAlias($this->configFile));
         chmod($directory, 0o555);
 
         try {
             $this->login();
+
+            $html = Yii::$app->runAction('admin/config/config/update');
+
+            self::assertIsString($html);
+            self::assertStringContainsString('the web server cannot write', $html);
+            self::assertStringNotContainsString('chmod', $html);
+        } finally {
+            chmod($directory, 0o755);
+        }
+    }
+
+    public function testAMissingConfigFileNamesItsDirectory(): void
+    {
+        $directory = dirname(Yii::getAlias($this->configFile));
+        chmod($directory, 0o555);
+
+        try {
+            $this->assignAdminRole($this->login()->id);
 
             $html = Yii::$app->runAction('admin/config/config/update');
 

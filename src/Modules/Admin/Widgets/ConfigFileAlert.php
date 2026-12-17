@@ -8,6 +8,8 @@ use Hirtz\Config\Modules\Admin\Models\Config;
 use Hirtz\Skeleton\Html\Div;
 use Hirtz\Skeleton\Html\Pre;
 use Hirtz\Skeleton\Html\Traits\TagContentTrait;
+use Hirtz\Skeleton\Models\User;
+use Hirtz\Skeleton\Web\User as WebUser;
 use Hirtz\Skeleton\Widgets\Alert;
 use Hirtz\Skeleton\Widgets\Traits\ContainerTrait;
 use Hirtz\Skeleton\Widgets\Traits\IconTrait;
@@ -40,11 +42,13 @@ class ConfigFileAlert extends Widget
                     ->text($this->config->getConfigFileWriteError()));
             }
 
-            $this->addContent(Div::make()
-                ->text(Yii::t('config', 'CONFIG_FILE_WRITE_HINT')));
+            if (WebUser::current()?->can(User::AUTH_ROLE_ADMIN) ?? false) {
+                $this->addContent(Div::make()
+                    ->text(Yii::t('config', 'CONFIG_FILE_WRITE_HINT')));
 
-            $this->addContent(Pre::make()
-                ->text(implode("\n", $this->getCommands())));
+                $this->addContent(Pre::make()
+                    ->text(implode("\n", $this->getCommands())));
+            }
         }
 
         $this->icon ??= 'exclamation-triangle';
