@@ -4,8 +4,10 @@
 
 - PHP `^8.3`
 - `davidhirtz/yii2-skeleton` `^3.0`; follow the skeleton's `UPGRADE.md` first, this bundle only adds to it
-- `config/params.php` (or whatever `configFile` names) must be writable by the web server. v2 set it to
-  `0777` through a Composer `postInstall` hook; v3 does not touch the permissions
+- The directory of `config/params.php` (or whatever `configFile` names) must be writable by the web server, since
+  a save writes a temporary file and renames it over the params file; a writable params file in a read-only
+  directory is written in place. v2 set the file to `0777` through a Composer `postInstall` hook; v3 does not touch
+  the permissions, and the settings page shows when it cannot write
 
 ## Renames
 

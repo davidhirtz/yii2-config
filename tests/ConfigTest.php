@@ -233,6 +233,29 @@ class ConfigTest extends TestCase
     /**
      * The trail links the settings record to this route, and no test renders that link.
      */
+    public function testAFailedWriteIsAnErrorAndChangesNothing(): void
+    {
+        file_put_contents($this->configFile, "<?php\n\nreturn ['cookieValidationKey' => 'old'];\n");
+        chmod($this->configFile, 0o444);
+        chmod(dirname($this->configFile), 0o555);
+
+        try {
+            $config = TestConfig::create();
+            self::assertFalse($config->isConfigFileWritable());
+
+            $config->cookieValidationKey = 'new';
+
+            self::assertFalse($config->save());
+            self::assertStringContainsString($this->configFile, (string)$config->getFirstError('configFile'));
+            self::assertNotSame('new', Yii::$app->params['cookieValidationKey'] ?? null);
+            self::assertSame('old', (require $this->configFile)['cookieValidationKey']);
+            self::assertFalse(Trail::find()->where(['model_class' => $config::class])->exists());
+        } finally {
+            chmod(dirname($this->configFile), 0o755);
+            chmod($this->configFile, 0o644);
+        }
+    }
+
     public function testTheAdminRouteResolvesToAController(): void
     {
         $route = TestConfig::create()->getAdminRoute();

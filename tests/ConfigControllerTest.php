@@ -207,6 +207,35 @@ class ConfigControllerTest extends TestCase
         self::assertFileDoesNotExist(Yii::getAlias($this->configFile));
     }
 
+    public function testAnUnwritableConfigFileIsAnErrorAndNoTrail(): void
+    {
+        $file = Yii::getAlias($this->configFile);
+        file_put_contents($file, "<?php\n\nreturn ['siteName' => 'Old name'];\n");
+        chmod($file, 0o444);
+        chmod(dirname($file), 0o555);
+
+        try {
+            $this->login();
+
+            $html = Yii::$app->runAction('admin/config/config/update');
+            self::assertIsString($html);
+            self::assertStringContainsString("the web server cannot write $file", $html);
+
+            $html = $this->post([self::FORM_NAME => ['siteName' => 'A new name']]);
+
+            self::assertIsString($html);
+            self::assertStringContainsString("the web server cannot write $file", $html);
+            self::assertSame(1, substr_count($html, 'the web server cannot write'));
+            self::assertSame('Old name', (require $file)['siteName']);
+            self::assertNotSame('A new name', Yii::$app->params['siteName'] ?? null);
+            self::assertFalse(Trail::find()->where(['model_class' => TestControllerConfig::class])->exists());
+            self::assertEmpty($this->getWebSession()->getAllFlashes());
+        } finally {
+            chmod(dirname($file), 0o755);
+            chmod($file, 0o644);
+        }
+    }
+
     public function testTheConfigPageIsForbiddenWithoutThePermission(): void
     {
         $this->getWebUser()->setIdentity($this->getUserFromFixture('admin'));

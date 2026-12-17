@@ -6,6 +6,7 @@
  */
 return [
     'AUTH_CONFIG_DESCRIPTION' => 'Gérer les paramètres du site',
+    'CONFIG_FILE_WRITE_ERROR' => 'Les paramètres ne peuvent pas être enregistrés : le serveur web ne peut pas écrire {file} ni son répertoire.',
     'CONFIG_SENSITIVE_HINT' => 'Laissez vide pour conserver la valeur enregistrée.',
     'CONFIG_SENSITIVE_REMOVED_TEXT' => 'Supprimée à l’enregistrement',
     'CONFIG_SENSITIVE_REMOVE_BUTTON' => 'Supprimer la valeur enregistrée',

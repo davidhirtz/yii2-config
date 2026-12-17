@@ -20,8 +20,9 @@ and adds `Config::AUTH_CONFIG` to the roles the admin dashboard offers. Then:
 ./yii migrate
 ```
 
-The migration creates the `config` permission, granted to the `admin` and `manager` roles. The params file
-must be writable by the web server; the bundle creates its directory but sets no permissions.
+The migration creates the `config` permission, granted to the `admin` and `manager` roles. The params file's
+directory must be writable by the web server (a save swaps the file in whole); the bundle creates the directory but
+sets no permissions.
 
 ## Configuration
 

@@ -220,7 +220,11 @@ class Config extends Model implements TrailModelInterface
         $username = WebUser::current()?->getIdentity()?->getUsername();
 
         $phpdoc = $username ? "Last updated via administration by $username" : null;
-        ConfigFile::write($this->getConfigFilePath(), $params, $phpdoc);
+
+        if (!ConfigFile::write($this->getConfigFilePath(), $params, $phpdoc)) {
+            $this->addError('configFile', $this->getConfigFileWriteError());
+            return false;
+        }
 
         Yii::$app->params = [...Yii::$app->params, ...$params];
         $this->params = null;
@@ -316,6 +320,18 @@ class Config extends Model implements TrailModelInterface
     {
         $file = $this->getConfigFilePath();
         return is_file($file) ? filemtime($file) : false;
+    }
+
+    public function isConfigFileWritable(): bool
+    {
+        return ConfigFile::isWritable($this->getConfigFilePath());
+    }
+
+    public function getConfigFileWriteError(): string
+    {
+        return Yii::t('config', 'CONFIG_FILE_WRITE_ERROR', [
+            'file' => $this->getConfigFilePath(),
+        ]);
     }
 
     /**

@@ -1,3 +1,7 @@
+## Unreleased
+
+- Fixed a save reporting success when the params file was not written; the settings page warns when it cannot write
+
 ## 3.6.0 (November 21, 2026)
 
 - Changed `ConfigNavItem` to a top-level nav item above *System*
