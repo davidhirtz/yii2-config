@@ -75,6 +75,12 @@ class Config extends Model implements TrailModelInterface
     }
 
     #[Override]
+    public function __isset($name): bool
+    {
+        return in_array($name, $this->activeAttributes(), true) ? $this->__get($name) !== null : parent::__isset($name);
+    }
+
+    #[Override]
     public function createValidators(): ArrayObject
     {
         $validators = $this->createModelValidators();

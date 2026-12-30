@@ -10,6 +10,7 @@ use Hirtz\Skeleton\Models\User;
 use Hirtz\Skeleton\Test\TestCase;
 use Hirtz\Skeleton\Test\Traits\UserFixtureTrait;
 use Override;
+use Symfony\Component\DomCrawler\Crawler;
 use Yii;
 use yii\helpers\FileHelper;
 use yii\web\ForbiddenHttpException;
@@ -53,6 +54,25 @@ class ConfigControllerTest extends TestCase
 
         self::assertIsString($html);
         self::assertStringContainsString('name="TestControllerConfig[siteName]"', $html);
+    }
+
+    public function testACheckboxShowsTheSavedValue(): void
+    {
+        $this->login();
+
+        foreach ([true, false] as $value) {
+            $config = TestControllerConfig::create();
+            $config->enableFoo = $value;
+            self::assertTrue($config->save(), print_r($config->getErrors(), true));
+
+            $html = Yii::$app->runAction('admin/config/config/update');
+            self::assertIsString($html);
+
+            $checkbox = (new Crawler($html))->filter('input[type="checkbox"][name="TestControllerConfig[enableFoo]"]');
+
+            self::assertCount(1, $checkbox);
+            self::assertSame($value, $checkbox->matches('[checked]'));
+        }
     }
 
     public function testTheConfigIsWrittenAndReadBack(): void
@@ -330,6 +350,7 @@ class ConfigControllerTest extends TestCase
 /**
  * @property string|null $siteName
  * @property string|null $cookieValidationKey
+ * @property bool|null $enableFoo
  */
 class TestControllerConfig extends Config
 {
@@ -345,6 +366,10 @@ class TestControllerConfig extends Config
             [
                 ['cookieValidationKey'],
                 'string',
+            ],
+            [
+                ['enableFoo'],
+                'boolean',
             ],
         ];
     }

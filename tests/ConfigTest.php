@@ -147,6 +147,21 @@ class ConfigTest extends TestCase
         self::assertTrue(Yii::$app->params['enableFoo']);
     }
 
+    public function testAParamIsSetUnlessItIsNull(): void
+    {
+        file_put_contents($this->configFile, "<?php\n\nreturn ['cookieValidationKey' => 'k', 'enableFoo' => false, 'claim' => 'Mu\u{308}ller 東京'];\n");
+        $config = TestConfig::create();
+
+        self::assertTrue(isset($config->enableFoo));
+        self::assertFalse($config->enableFoo ?? true);
+        self::assertSame("Mu\u{308}ller 東京", $config->claim ?? null);
+        self::assertFalse(isset($config->pageSize));
+        self::assertFalse(isset($config->{'unknown'}));
+
+        $config->enableFoo = true;
+        self::assertTrue($config->enableFoo ?? false);
+    }
+
     public function testAnUntickedBooleanMissingFromTheFileIsWritten(): void
     {
         file_put_contents($this->configFile, "<?php\n\nreturn ['cookieValidationKey' => 'k'];\n");

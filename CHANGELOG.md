@@ -1,3 +1,7 @@
+## Unreleased
+
+- Fixed `isset()` on a `Config` param, which left every checkbox of the config form unticked
+
 ## 3.7.0 (December 17, 2026)
 
 - Fixed a save reporting success when the params file was not written; the settings page warns when it cannot write, with the commands that fix it
