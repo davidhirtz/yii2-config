@@ -1,4 +1,4 @@
-## Unreleased
+## 3.7.1 (December 30, 2026)
 
 - Fixed `isset()` on a `Config` param, which left every checkbox of the config form unticked
 
